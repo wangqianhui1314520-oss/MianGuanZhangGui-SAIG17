@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN">
+<head><meta charset="utf-8"><title>陶仙居 · 开店工作台</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="seal.svg"><link rel="stylesheet" href="guest.css"><link rel="stylesheet" href="start.css"><script defer src="start.js"></script></head>
+<body><header><div class="wrap bar"><div class="brand"><img src="seal.svg" alt="" width="43"><div>陶仙居<small>武汉 · 鱼籽炸酱面</small></div></div><b class="table">本机工作台</b></div></header>
+<main class="wrap"><section><div class="row"><span id="ai">正在连接门店…</span></div><h1>今天，开门迎客。</h1>
+<p>先打开后厨并保持可见，再请顾客扫码。店主和后厨各用自己的口令，二维码只进点餐页。</p>
+<div id="portals">
+<div><span>01</span><div><strong>后厨看板</strong><p>收新单、按菜汇总、叫号取餐</p></div><button data-role="kitchen" class="primary">打开后厨 ↗</button></div>
+<div><span>02</span><div><strong>顾客手机</strong><p>试点一碗面，或让 AI 帮忙配餐</p></div><button id="go" class="secondary">顾客点餐 ↗</button></div>
+<div><span>03</span><div><strong>店主后台</strong><p>菜单、调价、售罄、订单、打印桌码</p></div><button data-role="admin" class="secondary">管理门店 ↗</button></div>
+</div><details id="codes"><summary>其他设备登录 · 查看当次员工口令</summary><p id="pins"></p><p>仅供店员登录，下次启动重新生成。不要把员工口令展示给顾客。</p></details>
+<p id="error" role="status"></p></section><aside>
+<h2 id="label">微信扫码点餐</h2><img id="qr" alt="当前桌号的点单二维码"><div class="row"><label for="table">桌号</label><select id="table"></select></div>
+<label for="network">手机和电脑连接同一 Wi-Fi</label><select id="network"></select>
+<a id="address" target="_blank" rel="noopener"></a><p id="hint"></p></aside></main>
+<footer>本地演示 · 不收取真实支付 · 仅在可信的门店网络展示</footer></body></html>

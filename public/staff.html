@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f4ec">
+  <title>陶仙居 · 面馆掌柜</title>
+  <link rel="icon" href="seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="staff.css">
+  <script src="staff.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="shell bar">
+      <div class="brand"><span class="seal">陶</span><span>陶仙居<small>面馆掌柜</small></span></div>
+      <nav aria-label="切换工作台">
+        <a href="/?table=06" target="_blank" rel="noopener" title="打开 06 桌点餐页面" data-icon="phone">顾客点餐</a>
+        <a href="/kitchen" data-icon="pot">后厨看板</a>
+        <a href="/admin" data-icon="store">店主后台</a>
+      </nav>
+      <div class="account">
+        <span id="connection" role="status">连接中</span>
+        <button type="button" class="plain compact" id="logout" data-icon="leave" hidden>退出</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="gate">
+      <div class="access">
+        <div class="drawing" aria-hidden="true">
+          <svg viewBox="0 0 310 208" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="150" cy="113" r="82" fill="#e9ce96" stroke="none" opacity=".17"/>
+            <g stroke-width="2">
+              <path d="M18 160h45m-22 9h49m109 0h84m-68 9h37M74 183h134"/>
+              <path d="M129 72c14-14-12-20 1-37m15 33c15-15-13-23 4-44m11 52c17-15-11-22 6-39"/>
+              <path d="M171 77l97-53 3 5-98 51M175 84l104-40 2 5-104 38" fill="currentColor"/>
+              <ellipse cx="150" cy="108" rx="83" ry="23" fill="#18483e" stroke-width="3"/>
+              <path d="M68 108q14 54 60 61h44q43-9 60-61-81 46-164 0Z" stroke-width="3"/>
+              <path d="M75 124q75 36 149 0m-144 9q70 31 139 0m-91 36-3 7q25 6 50 0l-3-7"/>
+              <path d="M82 116q18-28 42-10t42 6m-75 7q15-21 32-8t32 9m-55 1q9-9 22-1m14-21q13 0 31 10m30-7q13-2 22 10m-21-3q8-2 16 6"/>
+              <path d="M150 104c19-1 6-32 20-30s-4 43 6 45m-10-13c4-10 3-36 12-30s-4 38 7 38m-2-35c12 10-3 28 11 32m-4-34c10 8-1 27 11 27"/>
+            </g>
+          </svg>
+          <p>武汉 · 鱼籽炸酱面</p>
+        </div>
+        <form id="accessForm">
+          <div class="minor">陶仙居 / 员工入口</div>
+          <h1 id="gateTitle">正在连接门店</h1>
+          <p id="gateHint">正在检查登录状态…</p>
+          <div id="fields" hidden>
+            <label for="pin" id="pinLabel">登录口令</label>
+            <input id="pin" name="pin" type="password" autocomplete="off" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="输入 6 位数字口令">
+            <button class="primary full" id="enter" type="submit">登录</button>
+          </div>
+          <button type="button" id="retry" class="primary" hidden>重新连接</button>
+          <p role="alert" id="accessError" class="error"></p>
+        </form>
+      </div>
+    </section>
+    <section id="workspace" hidden>
+      <div class="heading">
+        <div>
+          <div class="minor" id="date"></div>
+          <h1 id="title"></h1>
+        </div>
+        <div id="kitchenTools" class="row wrap" hidden>
+          <button id="ring" type="button" aria-pressed="false"></button>
+          <button id="byDish" type="button" data-icon="list" aria-expanded="false" aria-controls="dishList">按菜汇总</button>
+          <button id="archive" type="button" data-icon="time">已完成</button>
+        </div>
+        <div id="adminTabs" class="tabs" hidden>
+          <button data-tab="menu" data-icon="book">菜单管理</button>
+          <button data-tab="orders" data-icon="list">订单记录</button>
+          <button data-tab="qr" data-icon="qr">桌码管理</button>
+        </div>
+      </div>
+      <div id="warning" role="alert" hidden></div>
+      <section id="kitchenPanel" hidden>
+        <section id="dishList" hidden></section>
+        <div id="board"></div>
+      </section>
+      <section id="adminPanel" hidden>
+        <div id="stats"></div>
+        <section id="menuPanel" class="sheet">
+          <div class="sectionbar">
+            <div><h2>门店菜单 <span id="menuCount"></span></h2><p>改价和售罄同步到点餐页，已下单金额不变。</p></div>
+            <button id="create" data-icon="plus" class="primary">新增菜品</button>
+          </div>
+          <div id="items"></div>
+        </section>
+        <section id="ordersPanel" class="sheet" hidden>
+          <div class="sectionbar">
+            <div><h2>订单记录</h2><p>按下单时间倒序排列。下单金额不代表已收款。</p></div>
+            <select id="filter" aria-label="按状态筛选订单">
+              <option value="">全部状态</option><option value="pending">待制作</option>
+              <option value="cooking">制作中</option><option value="ready">待取餐</option><option value="done">已完成</option>
+            </select>
+          </div>
+          <div id="history"></div>
+        </section>
+        <section id="qrPanel" class="sheet" hidden>
+          <div class="sectionbar">
+            <div><h2>一桌一码</h2><p>选择顾客手机能访问的门店地址，先实扫核对桌号，再打印。</p></div>
+            <button id="printAll" data-icon="print">打印全部 12 桌</button>
+          </div>
+          <div class="qrgrid">
+            <div>
+              <label for="base">点餐地址</label>
+              <select id="base" class="full"></select>
+              <p class="helper" id="baseHint"></p>
+              <label id="tableLabel">选择桌号</label>
+              <div id="tables" role="group" aria-labelledby="tableLabel"></div>
+            </div>
+            <div id="preview"></div>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="editTitle">
+    <form id="itemForm">
+      <div class="dialogbar"><h2 id="editTitle">编辑菜品</h2><button type="button" data-close data-icon="close" class="plain" aria-label="关闭"></button></div>
+      <div class="formbody">
+        <label for="name">菜品名称</label>
+        <input id="name" required maxlength="24" autocomplete="off" placeholder="如：鱼籽炸酱面">
+        <div class="pair">
+          <div><label for="price">单价（元）</label><input id="price" type="text" required inputmode="decimal" placeholder="18.00" autocomplete="off"></div>
+          <div><label for="category">分类</label><select id="category"><option>主食</option><option>小吃</option><option>饮品</option></select></div>
+        </div>
+        <label for="desc">菜品介绍</label>
+        <textarea id="desc" rows="2" maxlength="80" placeholder="简短介绍配料、口感或份量"></textarea>
+        <label id="photoLabel">选择配图</label>
+        <div id="photos" role="group" aria-labelledby="photoLabel"></div>
+        <div class="checks">
+          <label><input type="checkbox" id="flavors">可选口味</label>
+          <label><input type="checkbox" id="sold">标为售罄</label>
+        </div>
+        <p id="formError" role="alert" class="error"></p>
+      </div>
+      <div class="formactions"><button type="button" data-close>取消</button><button type="submit" class="primary" id="save">保存修改</button></div>
+    </form>
+  </dialog>
+  <dialog id="record" aria-labelledby="recordTitle">
+    <div class="dialogbar"><h2 id="recordTitle">已完成餐票</h2><button type="button" data-close data-icon="close" class="plain" aria-label="关闭"></button></div>
+    <div id="recordList"></div>
+  </dialog>
+  <div id="toast" hidden role="status"></div>
+  <div id="sheets" hidden></div>
+</body>
+</html>

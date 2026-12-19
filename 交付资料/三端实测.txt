@@ -1,0 +1,7 @@
+QR decode OK · LAN IP · table 06
+mobile URL -> click 38 CNY draft -> confirm -> kitchen rendered: 6158 ms; ack=A001
+kitchen 3-step status returned to customer
+menu stale 20 -> 19, no auto submit; old invoice stays 38
+reopen kitchen after offline -> ACK A002 OK
+large type · takeaway · server accepted but response dropped -> retry exactly one A003
+responsive layout 6 widths, local shortcut login PASS

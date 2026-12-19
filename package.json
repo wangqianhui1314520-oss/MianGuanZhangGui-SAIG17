@@ -1,0 +1,18 @@
+{
+  "name": "txj-scan-order",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.mjs --lan",
+    "test": "node --test tests/api.test.mjs tests/assistant.test.mjs tests/store.test.mjs tests/guest-domain.test.mjs",
+    "test:ui": "node tests/three-screens.cjs"
+  },
+  "devDependencies": {
+    "jsqr": "1.4.0",
+    "playwright": "1.58.2",
+    "pngjs": "7.0.0"
+  }
+}

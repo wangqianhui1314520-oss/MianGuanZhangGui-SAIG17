@@ -1,0 +1,6 @@
+runtime/
+*.sqlite*
+*.log
+node_modules/
+.env*
+临时截图/

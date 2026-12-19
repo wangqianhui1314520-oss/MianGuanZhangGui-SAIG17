@@ -1,0 +1,7 @@
+main.wrap{max-width:1030px;display:grid;grid-template-columns:1.44fr 1fr;gap:52px;margin:5vh auto 0;align-items:center}h1{max-width:100%;text-shadow:none;margin:14px 0;font-size:clamp(28px,4vw,48px)}
+p,label{color:var(--muted);line-height:1.75}#ai,#portals span{color:var(--red);font-weight:bold}#portals{margin:24px 0;border-block:1px solid var(--line)}
+#portals>div{display:flex;align-items:center;gap:15px;padding:18px 0;border-top:1px solid var(--line)}#portals>div:first-child{border:none}
+#portals strong{font-size:19px}#portals p,aside p,details p{font-size:14px}#portals span{font:bold 20px Georgia}#portals button{flex:0 0 135px;margin-left:auto}
+aside{background:var(--paper);border-radius:24px;text-align:center;padding:25px 25px 30px;border:1px solid var(--line);box-shadow:0 8px 27px #203b3410}aside img{display:block;max-width:265px;width:100%;margin:5px auto}
+aside .row{justify-content:center;margin-bottom:16px}select{background:var(--bg);padding:8px 14px;border:1px solid var(--line);border-radius:10px;max-width:100%}a{color:var(--ink);font-size:15px;display:block;margin:12px 0}summary{cursor:pointer;font-weight:bold}#pins{font-size:17px;font-weight:bold;margin-top:10px}#error{color:var(--red)}#network{display:block;margin:6px auto}
+@media(max-width:780px){main.wrap{grid-template-columns:1fr;gap:20px;margin-top:18px}#portals>div{gap:10px}#portals span{display:none}#portals button{flex-basis:115px}#portals p{font-size:13px}}

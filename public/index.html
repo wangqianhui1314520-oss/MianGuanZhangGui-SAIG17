@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F1E6">
+<link rel="icon" href="/seal.svg"><link rel="stylesheet" href="/guest.css">
+<title>陶仙居 · 点碗面</title><script type="module" src="/guest.js"></script>
+</head><body>
+<header><div class="wrap bar"><div class="brand"><img alt="" src="/seal.svg" width="40" height="40"><div class="serif">陶仙居<small>武汉 · 鱼籽炸酱面</small></div></div>
+<div class="row"><button class="font" id="font" data-action="font">大字版</button><span class="table num" id="table"></span></div></div></header>
+<main class="wrap">
+<nav id="steps" aria-label="点单进度">
+<span class="step on"><span class="dot num">1</span>选餐</span><span class="ln" id="ln1"><i></i></span>
+<span class="step"><span class="dot num">2</span>核对</span><span class="ln" id="ln2"><i></i></span>
+<span class="step"><span class="dot num">3</span>取餐</span>
+</nav>
+<div id="net" role="status" hidden></div>
+<section id="order" hidden></section>
+<div id="catalog" hidden>
+<div class="intro"><section class="banner" id="banner"></section>
+<section class="helper">
+<div class="row between"><h2><span class="icw" aria-hidden="true"><svg class="ic" viewBox="0 0 256 256" fill="currentColor"><path d="M120,128a16,16,0,1,1-16-16A16,16,0,0,1,120,128Zm32-16a16,16,0,1,0,16,16A16,16,0,0,0,152,112Zm84,16A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z"/></svg></span> AI 面馆掌柜</h2><span class="muted" id="engine"></span></div>
+<p>告诉我几个人、想吃什么，帮你配一单。</p>
+<div class="pills"><button data-action="quick" data-q="20 元以内怎么搭？">20 元怎么搭？</button><button data-action="quick" data-q="两碗鱼籽面，一碗免葱，加个卤蛋">两碗面＋蛋，免葱一碗</button></div>
+<button class="ask" data-action="chat">问菜单，或说说你的口味<span aria-hidden="true">↗</span></button>
+</section></div>
+<div class="headline"><div class="tabs" id="tabs" aria-label="菜品分类"></div><div class="seg" id="mode" aria-label="用餐方式"></div></div>
+<div id="recent" hidden></div><div id="diff" role="status" hidden></div>
+<div id="dishes"></div>
+<footer>本店为演示门店 · 菜图由 AI 生成 · 示例价格<br>过敏原与特殊饮食需求请向店员核实</footer>
+</div>
+<noscript>点餐需要启用 JavaScript。</noscript><div id="loading">正在取今日菜单…</div>
+</main>
+<aside id="checkout" hidden></aside>
+<dialog id="sheet"><div class="sheetbar"><h2 id="title" class="serif"></h2><button aria-label="关闭" data-action="close" class="close">×</button></div><div id="panel"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

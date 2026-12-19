@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>面馆掌柜｜#17 一页说明</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#e7eadf;color:#163e37;font:14px/1.65 "Microsoft YaHei",sans-serif}
+main{margin:0 auto;background:#faf8f1;width:210mm;height:297mm;padding:13mm 14mm 11mm;position:relative}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}header{color:#93331f;border-bottom:1px solid #c3d0c4;padding-bottom:12px;font-weight:bold;letter-spacing:1px}header img{margin-right:8px;vertical-align:middle;width:32px;transform:rotate(-4deg)}
+h1,h2,h3,p{margin:0}h1,h2{font-family:SimSun,serif}h1{font-size:37px;line-height:1.35;margin-bottom:8px}h2{font-size:21px;margin:19px 0 9px}
+.hero{padding:21px 0 0;display:grid;grid-template-columns:1fr 165px;gap:17px;align-items:center}.hero img{width:165px;height:134px;border-radius:15px;object-fit:cover}.hero p{font-size:15px}
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.blocks div{background:#e3ecdf;border-radius:13px;padding:12px 14px}
+h3{font-size:17px;margin-bottom:5px}strong{color:#9e371d}.step{margin:7px 0;display:grid;grid-template-columns:89px 1fr;gap:8px}.step b{color:#9e371d}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:13.5px}th,td{padding:6px 9px;vertical-align:top;border-bottom:1px solid #d6dfd3}th{background:#17493d;color:#fcf9f0}td:first-child{width:25%;font-weight:bold}
+.evidence{margin-top:17px;background:#f6eadb;border-radius:13px;padding:12px 16px;font-size:13.5px}
+footer{position:absolute;left:14mm;right:14mm;bottom:11mm;font-size:12px;color:#526a5f;border-top:1px solid #c3d0c4;padding-top:9px}
+</style></head><body><main>
+<header><span><img src="../public/seal.svg" alt="">陶仙居　/　武汉 · 鱼籽炸酱面</span><span>SAIG　17　·　T03　小店与本地生活</span></header>
+<div class="hero"><div><h1>面馆掌柜 · 扫码点单</h1><p>“两碗鱼籽面，一碗免葱，加个卤蛋。”</p><p>顾客核对 <strong>38 元</strong>再下单，厨房收到同号餐票，免葱那碗单独标出。两三个人值守，也能分清每桌的口味。</p></div><img src="../public/img/1.webp" alt="鱼籽炸酱面"></div>
+<div class="blocks"><div><h3>01　顾客手机</h3>堂食或打包，大字点餐。按预算推荐，逐碗调整口味。顾客主动确认才出票。</div><div><h3>02　后厨看板</h3>待制作、制作中、待取餐。可开启响铃、按菜汇总，补收断线期间的餐票。</div><div><h3>03　店主后台</h3>增改菜品、标记售罄、打印桌码。核对今日订单、下单金额和热销菜。</div></div>
+<h2>开店与扫码</h2>
+<p class="step"><b>电脑启动</b><span>解压 Windows 包，双击「启动面馆掌柜.cmd」，保留服务窗口。工作台地址 <strong>http://127.0.0.1:8721/start</strong>。先打开后厨，并让看板保持可见。</span></p>
+<p class="step"><b>手机点餐</b><span>连接同一可信 Wi-Fi，电脑选择无线网卡地址和桌号，手机微信扫码。其他设备上的店员访问门店地址的 /kitchen 或 /admin，用本机工作台对应口令登录。</span></p>
+<p class="step"><b>断网与复位</b><span>云端不可用时仍能按本地规则点餐。设备掉线后，用原单重试。演示后将面改回 18 元、卤蛋恢复在售。双击「停止面馆掌柜.cmd」停服，订单留在本机。</span></p>
+<h2>现场五分钟</h2>
+<table><thead><tr><th>时间</th><th>请评委亲手核对</th></tr></thead><tbody>
+<tr><td>0:00 — 1:00</td><td>微信实扫后开始选餐，点两碗面和卤蛋，核对后确认。自开始扫至厨房显示整张票，计时目标 ≤60 秒。</td></tr>
+<tr><td>1:00 — 1:50</td><td>两端同号，18 × 2 ＋ 2 ＝ 38 元。核对免葱分行及厨房制作、出餐、取餐状态。</td></tr>
+<tr><td>1:50 — 3:10</td><td>保留新购物车「面＋蛋」20 元。面改为 19 元、卤蛋售罄；新单重确认，旧单原价不变。</td></tr>
+<tr><td>3:10 — 5:00</td><td>大字版选择打包，检查取餐号；展示厨房离线补收、店主订单记录并还原菜单。</td></tr>
+</tbody></table>
+<div class="evidence"><strong>实测与边界</strong>　22 项自动化测试通过。独立浏览器会话从打开解码后的桌址到后厨见票为 6.16 秒（脚本选餐，非微信真机计时）。微信扫码与长者独立试用待现场核验。示例菜单与价格自拟，菜图由 AI 生成；使用厨房网页消息、到店结算，不接线上支付。Kimi 为可选推荐，不负责计价。</div>
+<footer><span>陶仙居 · 面馆掌柜　/　Windows x64　1.0</span><span>扫码点单智能体　　01 / 01</span></footer>
+</main></body></html>
